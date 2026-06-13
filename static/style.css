@@ -1,0 +1,158 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    background: #1e1f26;
+    color: #e6e6e6;
+}
+
+h1 {
+    margin-bottom: 16px;
+}
+
+.search-form {
+    margin-bottom: 20px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.search-form input[type="text"] {
+    flex: 1;
+    padding: 8px 12px;
+    border: 1px solid #444;
+    border-radius: 4px;
+    background: #2a2b35;
+    color: #e6e6e6;
+}
+
+.search-form button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    background: #4f8cff;
+    color: #fff;
+    cursor: pointer;
+}
+
+.search-form button:hover {
+    background: #3a73e0;
+}
+
+.clear-link {
+    color: #4f8cff;
+    text-decoration: none;
+}
+
+.clear-link:hover {
+    text-decoration: underline;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #3a3b46;
+    vertical-align: middle;
+    text-align: left;
+}
+
+th {
+    background: #2a2b35;
+}
+
+tbody tr:hover {
+    background: #292a35;
+}
+
+img {
+    border-radius: 4px;
+}
+
+.gallery-row {
+    background: #25262f;
+}
+
+.gallery-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 16px;
+}
+
+.gallery-btn {
+    padding: 6px 12px;
+    border: 1px solid #4f8cff;
+    border-radius: 4px;
+    background: transparent;
+    color: #4f8cff;
+    cursor: pointer;
+}
+
+.gallery-btn:hover {
+    background: #4f8cff;
+    color: #fff;
+}
+
+.pagination {
+    margin-top: 20px;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.page-link {
+    padding: 6px 12px;
+    border: 1px solid #444;
+    border-radius: 4px;
+    text-decoration: none;
+    color: #e6e6e6;
+}
+
+.page-link:hover {
+    background: #2a2b35;
+}
+
+.page-link.active {
+    background: #4f8cff;
+    border-color: #4f8cff;
+    color: #fff;
+}
+
+.page-link.disabled {
+    color: #666;
+    pointer-events: none;
+    border-color: #333;
+}
+
+.page-link.ellipsis {
+    border: none;
+    padding: 6px 4px;
+}
+
+.pagination-info {
+    margin-left: auto;
+    color: #999;
+    font-size: 0.9em;
+}
+
+.no-results {
+    text-align: center;
+    padding: 40px;
+    color: #999;
+}
+
+.error-message {
+    text-align: center;
+    padding: 20px;
+    color: #ff6b6b;
+}

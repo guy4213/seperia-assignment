@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Product Catalog</h1>
+
+    <form class="search-form" method="GET" action="/">
+        <input type="text" name="search" placeholder="Search products..." value="{{ search }}">
+        <input type="hidden" name="page" value="1">
+        <button type="submit">Search</button>
+        {% if search %}
+            <a class="clear-link" href="/">Clear</a>
+        {% endif %}
+    </form>
+
+    {% if error %}
+        <p class="error-message">{{ error }}</p>
+    {% elif products|length == 0 %}
+        <p class="no-results">No products found for '{{ search }}'.</p>
+    {% else %}
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Thumbnail</th>
+                    <th>Title</th>
+                    <th>Description</th>
+                    <th>Price</th>
+                    <th>Rating</th>
+                    <th>Stock</th>
+                    <th>Brand</th>
+                    <th>Category</th>
+                    <th>Gallery</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for product in products %}
+                <tr id="row-{{ product.id }}">
+                    <td>{{ (page - 1) * 10 + loop.index }}</td>
+                    <td><img src="{{ product.thumbnail }}" width="60" loading="lazy" alt="{{ product.title }}"></td>
+                    <td>{{ product.title }}</td>
+                    <td>{{ product.description[:80] }}{% if product.description|length > 80 %}...{% endif %}</td>
+                    <td>${{ product.price }}</td>
+                    <td>{{ product.rating }} ⭐</td>
+                    <td>{{ product.stock }}</td>
+                    <td>{{ product.brand }}</td>
+                    <td>{{ product.category }}</td>
+                    <td>
+                        <button class="gallery-btn" data-id="{{ product.id }}" data-images='{{ product.images | tojson }}'>Gallery</button>
+                    </td>
+                </tr>
+                <tr id="gallery-{{ product.id }}" class="gallery-row" style="display:none;">
+                    <td colspan="10">
+                        <div class="gallery-container" id="gallery-container-{{ product.id }}"></div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% if total_pages > 1 %}
+        <div class="pagination">
+            {% if page == 1 %}
+                <span class="page-link disabled">Previous</span>
+            {% else %}
+                <a class="page-link" href="/?page={{ page - 1 }}&search={{ search }}">Previous</a>
+            {% endif %}
+
+            {% if total_pages <= 7 %}
+                {% for p in range(1, total_pages + 1) %}
+                    {% if p == page %}
+                        <span class="page-link active">{{ p }}</span>
+                    {% else %}
+                        <a class="page-link" href="/?page={{ p }}&search={{ search }}">{{ p }}</a>
+                    {% endif %}
+                {% endfor %}
+            {% else %}
+                {% set window_start = [1, page - 2]|max %}
+                {% set window_end = [total_pages, page + 2]|min %}
+
+                {% if window_start > 1 %}
+                    <a class="page-link" href="/?page=1&search={{ search }}">1</a>
+                    {% if window_start > 2 %}
+                        <span class="page-link ellipsis">&hellip;</span>
+                    {% endif %}
+                {% endif %}
+
+                {% for p in range(window_start, window_end + 1) %}
+                    {% if p == page %}
+                        <span class="page-link active">{{ p }}</span>
+                    {% else %}
+                        <a class="page-link" href="/?page={{ p }}&search={{ search }}">{{ p }}</a>
+                    {% endif %}
+                {% endfor %}
+
+                {% if window_end < total_pages %}
+                    {% if window_end < total_pages - 1 %}
+                        <span class="page-link ellipsis">&hellip;</span>
+                    {% endif %}
+                    <a class="page-link" href="/?page={{ total_pages }}&search={{ search }}">{{ total_pages }}</a>
+                {% endif %}
+            {% endif %}
+
+            {% if page == total_pages %}
+                <span class="page-link disabled">Next</span>
+            {% else %}
+                <a class="page-link" href="/?page={{ page + 1 }}&search={{ search }}">Next</a>
+            {% endif %}
+
+            <span class="pagination-info">
+                Showing {{ (page - 1) * 10 + 1 }}&ndash;{{ [(page - 1) * 10 + products|length, total]|min }} of {{ total }} products
+            </span>
+        </div>
+        {% endif %}
+    {% endif %}
+
+    <script src="{{ url_for('static', filename='gallery.js') }}"></script>
+{% endblock %}
