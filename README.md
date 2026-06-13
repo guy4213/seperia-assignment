@@ -21,6 +21,23 @@ python app.py
 - Pagination is calculated server-side and passed to the template.
 - The Gallery feature is the only client-side JS — it toggles an inline image gallery row.
 
+## Running tests
+
+The test suite mocks all calls to dummyjson.com, so it runs fully offline.
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+
+It covers:
+- Default product listing and the correct `limit`/`skip` params sent to the API
+- Pagination math (skip calculation, active page, ±2 page window with ellipses, hidden when only one page)
+- Invalid/zero/negative `page` values being handled gracefully
+- Search using `dummyjson.com/products/search`, search resetting to page 1, "Clear" link, empty-search fallback, "no results" message
+- Friendly error message on connection errors, timeouts, and HTTP errors (no 500 crash)
+- Description truncation, gallery button/row markup, and price/rating formatting
+
 ## Assumptions & decisions
 
 - 10 items per page (the DummyJSON API supports a `limit` param).
